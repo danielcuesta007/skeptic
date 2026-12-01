@@ -2,6 +2,17 @@
 
 **Your AI can change. Your knowledge stays.**
 
+Hit your Claude usage limit halfway through a task? Ran out of time on your plan?
+Skeptic hands that same session to Codex, Hermes or a local model, and it carries on
+from where you stopped. No copy-paste. No re-explaining. No starting over.
+
+- **Free, no payment ever.** Open source under the MIT license. You only pay for the
+  AI engines you already use.
+- **Runs on your Mac.** Your notes and project context stay in plain Markdown files
+  on your machine. No account, no upload, no sync service.
+- **Pre-alpha.** It works today and is tested on synthetic data; expect rough edges.
+  Issues and ideas are welcome (see [CONTRIBUTING](CONTRIBUTING.md)).
+
 ## Install
 
 ```sh
@@ -14,11 +25,8 @@ curl -fsSL https://skeptic.pages.dev/install.sh | sh
 The one-line installer checks the release's SHA-256 before unpacking anything and only
 writes inside your home folder. Releases: `scripts/release.sh <version>` (see the script).
 
-Pre-alpha, provider-independent Markdown knowledge bridge. This repository contains
-website/onboarding and discovery prototypes plus a read-only local project app,
-automatically tested on synthetic data only. Daniel confirmed the initial local MVP;
-unified-workspace browser acceptance remains pending.
-It includes a local terminal installer; it is not a knowledge editor or replacement for Obsidian.
+This repository contains the website, discovery prototypes, a read-only local project
+app and the terminal switcher. It is not a knowledge editor or a replacement for Obsidian.
 
 ## Terminal model switching — Step 43D
 
