@@ -1,12 +1,10 @@
-# Licensing decision — open for future product releases
+# Licensing decision
 
-The migrated prototype components already carry MIT licenses. Their notices remain
-unchanged in apps/website and packages/discovery, including the baseline. This migration
-does not revoke or silently relicense them. New project documentation/checklists are
-provided under the accompanying MIT license.
+**Decided by Daniel, 30 Nov 2026:** Skeptic stays free and open source under the MIT
+license. There is no paywall and no paid tier. Skeptic is positioned as the tool for
+switching AI models when one engine's usage or time limit runs out, with no payment
+needed.
 
-Before public release, Daniel should explicitly decide whether future original work
-continues as MIT, uses another open-source license, or introduces separately licensed
-paid tooling/support. Review component provenance and dependencies first. Existing
-MIT grants remain applicable to existing covered code. No revenue or pricing claim,
-legal clearance or approval of a new commercial license is implied.
+Existing MIT notices in apps/website and packages/discovery, including the baseline,
+remain unchanged. Any future change to this decision (another license, paid tooling or
+support) is Daniel's call alone and does not affect versions already published under MIT.
