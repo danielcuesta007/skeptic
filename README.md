@@ -9,7 +9,8 @@ from where you stopped. No copy-paste. No re-explaining. No starting over.
 - **Free, no payment ever.** Open source under the MIT license. You only pay for the
   AI engines you already use.
 - **Runs on your Mac.** Your notes and project context stay in plain Markdown files
-  on your machine. No account, no upload, no sync service.
+  on your machine. Skeptic has no account and no sync service of its own; context goes
+  only to the AI engine you choose to hand off to.
 - **Pre-alpha.** It works today and is tested on synthetic data; expect rough edges.
   Issues and ideas are welcome (see [CONTRIBUTING](CONTRIBUTING.md)).
 
