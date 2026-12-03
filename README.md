@@ -1,45 +1,97 @@
+<p align="center">
+  <img src="assets/banner.png" alt="Skeptic: the meta-harness for your AI agents" width="100%">
+</p>
+
 # Skeptic
+
+<p align="center">
+  <a href="https://skeptic.pages.dev">Website</a> | <a href="https://skeptic.pages.dev/guide.html">Guide</a> | <a href="https://github.com/danielcuesta007/skeptic/discussions">Discussions</a> | <a href="https://github.com/danielcuesta007/skeptic/releases/latest">Latest release</a>
+</p>
+<p align="center">
+  <a href="https://skeptic.pages.dev"><img src="https://img.shields.io/badge/Website-skeptic.pages.dev-0b0b0c?style=for-the-badge" alt="Website"></a>
+  <a href="https://github.com/danielcuesta007/skeptic/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/danielcuesta007/skeptic/tests.yml?branch=dev&style=for-the-badge&label=tests" alt="Tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-f7f7f7?style=for-the-badge" alt="License: MIT"></a>
+  <a href="https://github.com/danielcuesta007/skeptic/releases/latest"><img src="https://img.shields.io/github/v/release/danielcuesta007/skeptic?style=for-the-badge&color=3d3d3d" alt="Release"></a>
+  <img src="https://img.shields.io/badge/macOS-Python%203.9%2B-8c8c8c?style=for-the-badge&logo=apple&logoColor=white" alt="macOS, Python 3.9+">
+  <a href="https://danielcuesta007.com"><img src="https://img.shields.io/badge/Built%20by-DC%20Labs-0b0b0c?style=for-the-badge" alt="Built by DC Labs"></a>
+</p>
 
 **Your AI can change. Your knowledge stays.**
 
 Skeptic is a **meta-harness**. Claude Code, Codex and Hermes are each a harness around a
 model: tools, permissions and a working loop. Skeptic sits one level above them. It runs
-no model of its own; it keeps your work and context outside any one engine.
+no model of its own; it keeps your work and context outside any one engine. Hit your Claude
+usage limit halfway through a task? Skeptic hands that same session to Codex, Hermes or a
+local model, and it carries on from where you stopped. No copy-paste. No re-explaining.
+No starting over.
 
-Hit your Claude usage limit halfway through a task? Ran out of time on your plan?
-Skeptic hands that same session to Codex, Hermes or a local model, and it carries on
-from where you stopped. No copy-paste. No re-explaining. No starting over.
+<table>
+<tr><td><b>One command when the limit hits</b></td><td>Press Ctrl+Z, type <code>skeptic</code>, pick the window and the engine. The new engine gets a handoff and keeps going in the same folder.</td></tr>
+<tr><td><b>Every window, separately</b></td><td>Each open Claude session is listed by its tab title. Switch the one that stopped; the ones you're saving for later stay put.</td></tr>
+<tr><td><b>Your memory, in plain files</b></td><td>Context comes from your last request, the files that changed and your project's own Markdown notes (STATUS.md, AGENTS.md). Nothing proprietary to export.</td></tr>
+<tr><td><b>Asks before it reads</b></td><td>Only folders you approve, only the session you pick. Approvals survive restarts and can be revoked.</td></tr>
+<tr><td><b>Any engine</b></td><td>Claude Code, Codex, Hermes Agent, and local models through Codex. Switch back to Claude when your limit resets; the original session is untouched.</td></tr>
+<tr><td><b>No account, no telemetry</b></td><td>Runs on your Mac. No sync service of its own; context goes only to the engine you choose to hand off to.</td></tr>
+</table>
 
-- **Free, no payment ever.** Open source under the MIT license. You only pay for the
-  AI engines you already use.
-- **Runs on your Mac.** Your notes and project context stay in plain Markdown files
-  on your machine. Skeptic has no account and no sync service of its own; context goes
-  only to the AI engine you choose to hand off to.
-- **Pre-alpha.** It works today and is tested on synthetic data; expect rough edges.
-  Issues and ideas are welcome (see [CONTRIBUTING](CONTRIBUTING.md)).
+<p align="center">
+  <img src="assets/demo.svg" alt="Skeptic hands a Claude session that hit its limit to Codex, which carries on" width="820">
+</p>
 
-## Install
+> **Pre-alpha.** It works today and is tested on synthetic data; expect rough edges.
+> Free forever under the MIT license: you only pay for the AI engines you already use.
+
+---
+
+## Quick install
 
 ```sh
 brew tap danielcuesta007/skeptic https://github.com/danielcuesta007/skeptic
 brew install skeptic && skeptic-setup
-# or
+```
+
+or, without Homebrew:
+
+```sh
 curl -fsSL https://skeptic.pages.dev/install.sh | sh
 ```
 
 The one-line installer checks the release's SHA-256 before unpacking anything and only
-writes inside your home folder. Releases: `scripts/release.sh <version>` (see the script).
+writes inside your home folder ([read it first](apps/website/install.sh); it's short).
+macOS, Python 3.9+, no admin rights.
+
+## Get started with Claude Code
+
+The fastest way to hack on Skeptic is to let an agent set it up. Open Claude Code (or
+Codex, or Hermes) in an empty folder and paste:
+
+```
+Clone https://github.com/danielcuesta007/skeptic.git into this folder.
+Read README.md, CONTRIBUTING.md and AGENTS.md if present, then install Skeptic
+from source with python3 -B skeptic/apps/terminal/install.py and run the tests
+with python3 tests/validate.py. Tell me what passed before changing anything.
+```
+
+## Community
+
+Questions and ideas go in [Discussions](https://github.com/danielcuesta007/skeptic/discussions);
+bugs go in [Issues](https://github.com/danielcuesta007/skeptic/issues). New here? Look for
+[good first issues](https://github.com/danielcuesta007/skeptic/labels/good%20first%20issue).
+Please read the [code of conduct](CODE_OF_CONDUCT.md) and [CONTRIBUTING](CONTRIBUTING.md).
+Security reports go privately through the Security tab ([SECURITY.md](SECURITY.md)).
+
+## What's in this repository
 
 This repository contains the website, discovery prototypes, a read-only local project
 app and the terminal switcher. It is not a knowledge editor or a replacement for Obsidian.
 
-## Terminal model switching — Step 43D
+## Terminal switcher
 
 A terminal-first switcher is now implemented; real existing-project/provider acceptance
 is pending. No dashboard or prompt copy/paste required:
 
 ```sh
-python3 -B ~/Developer/skeptic/apps/terminal/install.py
+git clone https://github.com/danielcuesta007/skeptic && python3 -B skeptic/apps/terminal/install.py
 export PATH="$HOME/.local/bin:$PATH"; rehash
 ```
 
@@ -87,7 +139,7 @@ is black and white.” Existing layouts and truthful implementation labels are r
 Local application (Python only, no installation/account):
 
 ```sh
-python3 -B ~/Developer/skeptic/apps/local/app.py
+python3 -B apps/local/app.py   # from the repository root
 ```
 
 Open http://127.0.0.1:4317. Stop with Ctrl-C. Connect your vault and repository roots
@@ -118,8 +170,8 @@ cache outside this repository. Never point this pre-alpha at a private real vaul
 
 Step 41 review findings were fixed and regression-tested in Step 42; broader race,
 resource and production security acceptance remain open. Browser acceptance, native
-provider onboarding and safe install/uninstall remain release blockers. The private
-source backup was verified by the owner in Step 42B; no website is deployed. See [roadmap](docs/roadmap/ROADMAP.md),
+provider onboarding and safe install/uninstall remain release blockers. The website is
+live at https://skeptic.pages.dev and installers ship with each GitHub release. See [roadmap](docs/roadmap/ROADMAP.md),
 [migration](docs/development/MIGRATION.md), [GitHub plan](docs/development/GITHUB-PLAN.md)
 and [license decision](LICENSE-DECISION.md).
 
@@ -128,14 +180,14 @@ repository. Documentation here is product/development material, not another pers
 memory system. Progress updates are manual; no hooks or sync services are installed.
 
 
-## Managed multi-session work — Step 44
+## Managed multi-session work
 
 Temporary-project managed switching now has current/selected/all scopes, explicit provider
 contracts and a durable recovery journal. Engine runtime/native acceptance is incomplete;
 active sources and production migration remain unsupported. The implementation is not
 production ready. [Commands, evidence and limitations](apps/terminal/MANAGED.md).
 
-## Step 44 continuity development
+## Continuity development notes
 
 The isolated continuity slice adds checkpoint proposals, scoped verification receipts,
 fixture-only reviewed writes, a portable skill, offline agent recovery contracts and
