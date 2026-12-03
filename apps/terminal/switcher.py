@@ -1483,6 +1483,8 @@ def main(argv=None):
             state.settings['analytics'] = args.action == 'on'; state.save(); return 0
         models = providers()
         if args.command in ('models', 'doctor'):
+            # The version leads doctor's output so a pasted bug report carries it (#87).
+            if args.command == 'doctor': print('skeptic ' + VERSION)
             for model in models: print(clean(model['id'] + ': ' + model['availability']))
             if args.command == 'doctor':
                 print('Python: ' + sys.version.split()[0] + '; Git: ' + str(bool(shutil.which('git'))))
