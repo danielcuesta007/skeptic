@@ -19,6 +19,11 @@ from unittest.mock import patch
 import switcher as s
 import sessions as history
 
+# Generous ceilings for real-PTY tests: each loop returns as soon as the child
+# finishes, so a pass costs no extra time; a loaded machine just gets room.
+PTY_BUDGET = 30
+
+
 
 class Terminal(io.StringIO):
     def isatty(self): return True
@@ -188,7 +193,7 @@ class PickerTests(unittest.TestCase):
             # A redraw can arrive split across reads on a slow machine, so wait
             # for the line under test, not merely the first chunk of the frame.
             output = b''
-            deadline = time.monotonic() + 3
+            deadline = time.monotonic() + PTY_BUDGET
             while time.monotonic() < deadline:
                 if select.select([master], [], [], .1)[0]:
                     output += os.read(master, 8192)
@@ -200,7 +205,9 @@ class PickerTests(unittest.TestCase):
             self.assertNotIn(b'session-19', first)
             for index in range(1, 10):
                 # Exercise reads of separate escape-sequence bytes on a real PTY.
-                os.write(master, b'\x1b'); time.sleep(.01)
+                # The first press stalls past the old 120 ms window, as a laggy
+                # SSH link or loaded runner can; it must still read as one arrow.
+                os.write(master, b'\x1b'); time.sleep(.25 if index == 1 else .01)
                 os.write(master, b'['); time.sleep(.01)
                 os.write(master, b'B')
                 rendered = frame(('› session-%02d' % index).encode())
@@ -209,7 +216,7 @@ class PickerTests(unittest.TestCase):
             os.write(master, b'\x1b[A')
             self.assertIn('› session-08'.encode(), frame('› session-08'.encode()))
             os.write(master, b'\r')
-            proc.wait(timeout=3)
+            proc.wait(timeout=PTY_BUDGET)
             final = b''
             while select.select([master], [], [], .1)[0]: final += os.read(master, 8192)
             self.assertIn(b'SELECTED=8', final)
@@ -236,7 +243,7 @@ class PickerTests(unittest.TestCase):
                                 stdin=slave, stdout=slave, stderr=slave)
         def frame(expect=b'session-'):
             output = b''
-            deadline = time.monotonic() + 2
+            deadline = time.monotonic() + PTY_BUDGET
             while time.monotonic() < deadline:
                 if select.select([master], [], [], .05)[0]:
                     output += os.read(master, 8192)
@@ -268,7 +275,7 @@ class PickerTests(unittest.TestCase):
             self.assertIn(b'session-00', larger)
             self.assertIn(b'session-19', larger)
             self.assertIn(b'ID: fixture-id-09', larger)
-            os.write(master, b'q'); proc.wait(timeout=3)
+            os.write(master, b'q'); proc.wait(timeout=PTY_BUDGET)
             final = b''
             while select.select([master], [], [], .05)[0]: final += os.read(master, 8192)
             self.assertIn(b'CANCELLED', final)

@@ -15,6 +15,11 @@ from unittest.mock import patch
 import sessions as h
 import switcher as s
 
+# Generous ceilings for real-PTY tests: each loop returns as soon as the child
+# finishes, so a pass costs no extra time; a loaded machine just gets room.
+PTY_BUDGET = 30
+
+
 ID = '11111111-2222-3333-4444-555555555555'
 OTHER = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'
 
@@ -434,7 +439,7 @@ class SessionTests(unittest.TestCase):
         proc = subprocess.Popen(command, env=env, cwd=self.root, stdin=slave, stdout=slave, stderr=slave); os.close(slave)
         output, sent, writer_clear, approved = b'', False, False, False
         try:
-            deadline = time.monotonic() + 12
+            deadline = time.monotonic() + PTY_BUDGET * 2
             while proc.poll() is None and time.monotonic() < deadline:
                 if select.select([master], [], [], .1)[0]:
                     try:
@@ -445,7 +450,7 @@ class SessionTests(unittest.TestCase):
                 if not sent and b'Esc/q cancels' in output: os.write(master, b'\x1b[B\n'); sent = True
                 if not writer_clear and b'type project-clear to continue' in output: os.write(master, b'project-clear\n'); writer_clear = True
                 if not approved and b'Type send to approve' in output: os.write(master, b'send\n'); approved = True
-            proc.wait(timeout=2)
+            proc.wait(timeout=PTY_BUDGET)
             self.assertEqual(proc.returncode, 0, output.decode(errors='replace'))
             data = json.loads(capture.read_text())
             self.assertEqual(data['cwd'], str(self.repo)); self.assertIn('Continue the reply', data['args'][1])
