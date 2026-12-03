@@ -16,8 +16,8 @@
 #   curl -fsSL https://skeptic.pages.dev/install.sh | sh -s -- --no-profile
 set -eu
 
-VERSION="0.1.2"
-SHA256="617cd9614495e99a3e350034e566bead8faed466a2306550ebddbf9ac768b0f7"
+VERSION="0.1.3"
+SHA256="2481c824792ea22a45de34f4c1a73fec79472d4076cdcd959d6b118917269a29"
 URL="${SKEPTIC_URL:-https://github.com/danielcuesta007/skeptic/releases/download/v$VERSION/skeptic-$VERSION.tar.gz}"  # override only for testing; the checksum still applies
 PREFIX="${SKEPTIC_HOME:-$HOME/.local/share/skeptic}"
 
