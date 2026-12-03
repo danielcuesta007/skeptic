@@ -200,6 +200,16 @@ engine. No new live hooks, login services or provider integrations are activated
 Run the socket-independent validator as documented; full managed runtime acceptance
 requires Unix sockets. Offline adapter tests do not establish real provider acceptance.
 
+## Built with
+
+Skeptic is designed and directed by Daniel J. Cuesta. AI coding agents did much of the hands-on work, and the git history records each one:
+
+- **Claude Code** (Anthropic): most of the code, plus a written "Review by Claude" on most pull requests.
+- **Cursor Agent**: co-authored commits on the Terminal handoff and its tests.
+- **Codex** (OpenAI): an independent "Review by Codex" on 20+ pull requests.
+
+Hermes Agent, Antigravity and local models are engines Skeptic hands work to; they join this list when they contribute to the repo itself.
+
 ---
 
 Built by DC Labs, a Daniel J. Cuesta company.
