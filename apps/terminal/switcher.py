@@ -1,7 +1,7 @@
 """Terminal switching engine. No HTTP dependency, document execution, or project writes."""
 # The released version. Bump it in the commit you tag; scripts/release.sh refuses
 # to build an archive whose VERSION does not match the version it is given.
-VERSION = '0.1.2'
+VERSION = '0.1.3'
 import argparse
 from contextlib import contextmanager
 import shlex
