@@ -125,7 +125,7 @@ class ManagedTests(unittest.TestCase):
   with self.assertRaises(e.Denied):e.Registry(alias)
   with self.assertRaises(e.Denied):e.fixture_path(Path.home())
  def test_exit_output_fully_drained_and_owned_process_group_gone(self):
-  c=self.client();c.request('attach');self.send(c,'exit\n');data,_=self.output(c,b'FAKE_EXIT');self.assertIn(b'FAKE_EXIT',data);self.wait(lambda:c.request('status')['output_complete']);status=c.request('status');self.assertEqual(status['exit_code'],0);self.assertTrue(status['agent_process_group_quiescent'])
+  c=self.client();c.request('attach');self.send(c,'exit\n');data,_=self.output(c,b'FAKE_EXIT');self.assertIn(b'FAKE_EXIT',data);self.wait(lambda:(lambda s:s['output_complete'] and s['status']=='exited')(c.request('status')));status=c.request('status');self.assertEqual(status['exit_code'],0);self.assertTrue(status['agent_process_group_quiescent'])
 
  def test_shared_registry_stable_project_mapping(self):
   sid,process,info=cli.start(self.state,self.cwd);c=e.Client(self.state,sid)
