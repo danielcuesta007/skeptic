@@ -27,6 +27,9 @@ import app as host
 from workspace import references
 
 MAX_PACKET = 48000
+# How long a lone Esc waits for the rest of an arrow-key sequence. Over SSH or on a
+# busy machine the bytes of one keypress can arrive well apart; tmux waits 500 ms.
+ESC_DELAY = .5
 RULES = ('PRINCIPLES.md', 'AGENTS.md', 'CLAUDE.md')
 
 
@@ -209,7 +212,7 @@ def choose(title, options, stream=None, output=None, on_enter=None):
             if not select.select([fd], [], [], .1)[0]: continue
             key = os.read(fd, 1)
             if key == b'\x1b':
-                while len(key) < 3 and select.select([fd], [], [], .12)[0]:
+                while len(key) < 3 and select.select([fd], [], [], ESC_DELAY)[0]:
                     key += os.read(fd, 3 - len(key))
                 if key == b'\x1b': raise KeyboardInterrupt
             if key in (b'\x1b[A', b'\x1bOA', b'k'): index = (index - 1) % len(options)
