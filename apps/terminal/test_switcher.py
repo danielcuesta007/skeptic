@@ -626,7 +626,8 @@ class PickerTests(unittest.TestCase):
             text=True,
         )
         self.assertEqual(proc.returncode, 0)
-        self.assertEqual(proc.stdout.strip(), 'skeptic 0.1.1')
+        self.assertEqual(proc.stdout.strip(), 'skeptic ' + s.VERSION)
+        self.assertRegex(s.VERSION, r'^\d+\.\d+\.\d+$')
 
 
 if __name__ == '__main__': unittest.main()
