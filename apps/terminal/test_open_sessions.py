@@ -12,6 +12,22 @@ SID='11111111-2222-3333-4444-555555555555'
 PS_LOCAL='Tue Oct  6 14:14:54 2026'
 PROC_UTC='Tue Oct  6 18:14:54 2026'
 class OpenTests(unittest.TestCase):
+    # The ps fixtures below were captured on a Mac in New York (EDT). `ps -lstart`
+    # prints the machine's local time, so pin the zone they were written in;
+    # otherwise the tests only pass on machines that happen to share it.
+    @classmethod
+    def setUpClass(cls):
+        import os, time
+        cls._tz = os.environ.get('TZ')
+        os.environ['TZ'] = 'America/New_York'; time.tzset()
+
+    @classmethod
+    def tearDownClass(cls):
+        import os, time
+        if cls._tz is None: os.environ.pop('TZ', None)
+        else: os.environ['TZ'] = cls._tz
+        time.tzset()
+
     def test_metadata_only(self):
         calls=[]
         def execute(argv):

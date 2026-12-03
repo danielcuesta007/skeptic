@@ -184,13 +184,15 @@ class PickerTests(unittest.TestCase):
                 'print("RESTORED=" + str(before[3] & mask == termios.tcgetattr(0)[3] & mask))')
         proc = subprocess.Popen([sys.executable, '-B', '-c', code], cwd=Path(__file__).parent,
                                 stdin=slave, stdout=slave, stderr=slave)
-        def frame():
+        def frame(expect=b'session-'):
+            # A redraw can arrive split across reads on a slow machine, so wait
+            # for the line under test, not merely the first chunk of the frame.
             output = b''
             deadline = time.monotonic() + 3
             while time.monotonic() < deadline:
                 if select.select([master], [], [], .1)[0]:
                     output += os.read(master, 8192)
-                    if b'session-' in output: return output
+                    if expect in output: return output
             self.fail('Picker frame timed out: ' + repr(output))
         try:
             first = frame()
@@ -201,11 +203,11 @@ class PickerTests(unittest.TestCase):
                 os.write(master, b'\x1b'); time.sleep(.01)
                 os.write(master, b'['); time.sleep(.01)
                 os.write(master, b'B')
-                rendered = frame()
+                rendered = frame(('› session-%02d' % index).encode())
                 self.assertIn(('› session-%02d' % index).encode(), rendered)
                 self.assertLessEqual(rendered.count(b'\n'), 6)
             os.write(master, b'\x1b[A')
-            self.assertIn('› session-08'.encode(), frame())
+            self.assertIn('› session-08'.encode(), frame('› session-08'.encode()))
             os.write(master, b'\r')
             proc.wait(timeout=3)
             final = b''
@@ -232,19 +234,19 @@ class PickerTests(unittest.TestCase):
                 'print("RESTORED=" + str(before[3] & mask == termios.tcgetattr(0)[3] & mask))')
         proc = subprocess.Popen([sys.executable, '-B', '-c', code], cwd=Path(__file__).parent,
                                 stdin=slave, stdout=slave, stderr=slave)
-        def frame():
+        def frame(expect=b'session-'):
             output = b''
             deadline = time.monotonic() + 2
             while time.monotonic() < deadline:
                 if select.select([master], [], [], .05)[0]:
                     output += os.read(master, 8192)
-                    if b'session-' in output: return output
+                    if expect in output: return output
             self.fail('No redraw after terminal resize without a keypress: ' + repr(output))
         try:
             self.assertIn(b'\x1b[H', frame())
             for n in range(1, 10):
                 os.write(master, b'\x1b[B')
-                self.assertIn(('› session-%02d' % n).encode(), frame())
+                self.assertIn(('› session-%02d' % n).encode(), frame(('› session-%02d' % n).encode()))
             resize(70, 18); os.kill(proc.pid, signal.SIGWINCH)
             larger = frame()
             self.assertIn('› session-09'.encode(), larger)
@@ -256,7 +258,7 @@ class PickerTests(unittest.TestCase):
             self.assertIn('› session-09'.encode(), smaller)
             self.assertLessEqual(smaller.count(b'\n'), 4)
             os.write(master, b'\x1b[A')
-            self.assertIn('› session-08'.encode(), frame())
+            self.assertIn('› session-08'.encode(), frame('› session-08'.encode()))
             resize(120, 30); os.kill(proc.pid, signal.SIGWINCH)
             os.write(master, b'\x1b[B')
             # A resize and input can produce separate frames; await the selection.
