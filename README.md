@@ -30,7 +30,7 @@ No starting over.
 <tr><td><b>Every window, separately</b></td><td>Each open Claude session is listed by its tab title. Switch the one that stopped; the ones you're saving for later stay put.</td></tr>
 <tr><td><b>Your memory, in plain files</b></td><td>Context comes from your last request, the files that changed and your project's own Markdown notes (STATUS.md, AGENTS.md). Nothing proprietary to export.</td></tr>
 <tr><td><b>Asks before it reads</b></td><td>Only folders you approve, only the session you pick. Approvals survive restarts and can be revoked.</td></tr>
-<tr><td><b>Any engine</b></td><td>Claude Code, Codex, Hermes Agent, and local models through Codex. Switch back to Claude when your limit resets; the original session is untouched.</td></tr>
+<tr><td><b>Any engine</b></td><td>Claude Code, Codex, Hermes Agent, Cursor Agent and Antigravity, plus local models through Codex. Switch back to Claude when your limit resets; the original session is untouched.</td></tr>
 <tr><td><b>No account, no telemetry</b></td><td>Runs on your Mac. No sync service of its own; context goes only to the engine you choose to hand off to.</td></tr>
 </table>
 
