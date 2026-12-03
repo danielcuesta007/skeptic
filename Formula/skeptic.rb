@@ -5,8 +5,8 @@
 class Skeptic < Formula
   desc "Switch AI coding agents mid-task without losing your work"
   homepage "https://skeptic.pages.dev"
-  url "https://github.com/danielcuesta007/skeptic/releases/download/v0.1.1/skeptic-0.1.1.tar.gz"
-  sha256 "2fa8a60fc90b6ba140725fa394f580854e9d1a8245e0900bbfa8cc47834d57ce"
+  url "https://github.com/danielcuesta007/skeptic/releases/download/v0.1.2/skeptic-0.1.2.tar.gz"
+  sha256 "617cd9614495e99a3e350034e566bead8faed466a2306550ebddbf9ac768b0f7"
   license "MIT"
 
   depends_on "python@3.13"
