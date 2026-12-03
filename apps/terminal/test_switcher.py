@@ -618,5 +618,16 @@ class PickerTests(unittest.TestCase):
                 if proc.poll() is None: proc.kill(); proc.wait()
                 os.close(master)
 
+    def test_version_flag(self):
+        proc = subprocess.run(
+            [sys.executable, '-B', 'switcher.py', '--version'],
+            cwd=Path(__file__).parent,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(proc.stdout.strip(), 'skeptic ' + s.VERSION)
+        self.assertRegex(s.VERSION, r'^\d+\.\d+\.\d+$')
+
 
 if __name__ == '__main__': unittest.main()

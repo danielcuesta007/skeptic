@@ -27,6 +27,11 @@ if [ -n "$last" ]; then
   done
 fi
 
+# `skeptic --version` reads VERSION from the archived code, so it must already be
+# right in HEAD: editing it after `git archive` would ship the previous number.
+grep -qx "VERSION = '$VERSION'" apps/terminal/switcher.py || {
+  echo "release: set VERSION = '$VERSION' in apps/terminal/switcher.py and commit it first" >&2; exit 1; }
+
 commit=$(git rev-parse HEAD)
 mkdir -p dist
 archive="dist/skeptic-$VERSION.tar.gz"

@@ -1,4 +1,7 @@
 """Terminal switching engine. No HTTP dependency, document execution, or project writes."""
+# The released version. Bump it in the commit you tag; scripts/release.sh refuses
+# to build an archive whose VERSION does not match the version it is given.
+VERSION = '0.1.2'
 import argparse
 from contextlib import contextmanager
 import shlex
@@ -1399,6 +1402,7 @@ def main(argv=None):
         except (host.Denied, __import__('managed_engine').Denied, OSError, ValueError) as error:
             print('Managed switch refused: '+str(error),file=sys.stderr);return 2
     parser = argparse.ArgumentParser(prog='skeptic')
+    parser.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
     parser.add_argument('command', nargs='?', default='switch', choices=['switch', 'continue', 'status', 'doctor', 'models', 'handoff', 'permissions', 'analytics', 'sessions', 'session', 'catchup', 'checkpoint', 'transitions', 'ready'])
     parser.add_argument('action', nargs='?', help='sessions: open|list|pick|review|permissions|revoke; session: handoff|preview|continue|verify')
     parser.add_argument('path', nargs='?')
