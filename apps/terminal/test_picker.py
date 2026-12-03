@@ -200,7 +200,9 @@ class PickerTests(unittest.TestCase):
             self.assertNotIn(b'session-19', first)
             for index in range(1, 10):
                 # Exercise reads of separate escape-sequence bytes on a real PTY.
-                os.write(master, b'\x1b'); time.sleep(.01)
+                # The first press stalls past the old 120 ms window, as a laggy
+                # SSH link or loaded runner can; it must still read as one arrow.
+                os.write(master, b'\x1b'); time.sleep(.25 if index == 1 else .01)
                 os.write(master, b'['); time.sleep(.01)
                 os.write(master, b'B')
                 rendered = frame(('› session-%02d' % index).encode())
