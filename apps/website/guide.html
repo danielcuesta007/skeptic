@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Skeptic guide: setup, privacy and questions</title>
-<meta name="description" content="When Claude hits its limit mid-task, Skeptic hands the same session to Codex or Hermes, which carries on where you stopped. Free, open source, runs on your Mac.">
+<meta name="description" content="Skeptic is a meta-harness for your AI agents. Claude Code, Codex and Hermes each wrap a model; Skeptic sits above them and keeps your work, so when one hits its limit the next carries on where you stopped. Free, open source, runs on your Mac.">
 <meta name="theme-color" content="#0b0b0b">
 <meta property="og:title" content="Skeptic: your work, your memory, any AI">
-<meta property="og:description" content="Switch AI coding agents mid-task without losing your work. Free and open source, from DC Labs.">
+<meta property="og:description" content="The meta-harness for your AI agents: switch engines mid-task without losing your work. Free and open source, from DC Labs.">
 <link rel="icon" href="favicon.svg?v=hood-dots" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=smooth-opening-1">
 <script src="site.js" defer></script>
@@ -115,6 +115,7 @@ rm -rf ~/.claude/skills/skeptic ~/.agents/skills/skeptic ~/.skeptic-cli</code></
     <p class="kicker">04 / Questions</p>
     <h2 id="faq-title">Fair questions</h2>
   </div>
+  <details><summary>What is a meta-harness?</summary><p>A harness is everything wrapped around an AI model so it can do real work: tools, permissions, memory and the loop that runs it. Claude Code, Codex and Hermes are harnesses. Skeptic is the layer above them. It runs no model of its own; it keeps your work and context outside any one engine, so you can move between them.</p></details>
   <details><summary>Is it really free?</summary><p>Yes. Skeptic is open source under the MIT license. You only pay for the AI engines you already use.</p></details>
   <details><summary>Does Skeptic read my conversations?</summary><p>Only the session you choose to switch, and only after you approve it. It reads the requests and progress in that session's local transcript, never hidden reasoning, and nothing leaves your Mac except the handoff you give the next engine.</p></details>
   <details><summary>What happens to my Claude session?</summary><p>Nothing. It stays open and intact. Switch back when your limit resets.</p></details>

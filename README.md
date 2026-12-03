@@ -2,6 +2,10 @@
 
 **Your AI can change. Your knowledge stays.**
 
+Skeptic is a **meta-harness**. Claude Code, Codex and Hermes are each a harness around a
+model: tools, permissions and a working loop. Skeptic sits one level above them. It runs
+no model of its own; it keeps your work and context outside any one engine.
+
 Hit your Claude usage limit halfway through a task? Ran out of time on your plan?
 Skeptic hands that same session to Codex, Hermes or a local model, and it carries on
 from where you stopped. No copy-paste. No re-explaining. No starting over.
