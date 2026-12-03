@@ -1398,7 +1398,9 @@ def main(argv=None):
         try: return switch_main(selected_argv[1:])
         except (host.Denied, __import__('managed_engine').Denied, OSError, ValueError) as error:
             print('Managed switch refused: '+str(error),file=sys.stderr);return 2
+    VERSION = '0.1.1'
     parser = argparse.ArgumentParser(prog='skeptic')
+    parser.add_argument('--version', action='version', version=f'%(prog)s {VERSION}')
     parser.add_argument('command', nargs='?', default='switch', choices=['switch', 'continue', 'status', 'doctor', 'models', 'handoff', 'permissions', 'analytics', 'sessions', 'session', 'catchup', 'checkpoint', 'transitions', 'ready'])
     parser.add_argument('action', nargs='?', help='sessions: open|list|pick|review|permissions|revoke; session: handoff|preview|continue|verify')
     parser.add_argument('path', nargs='?')
