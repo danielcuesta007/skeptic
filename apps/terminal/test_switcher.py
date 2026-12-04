@@ -514,6 +514,16 @@ class SwitchTests(unittest.TestCase):
                 self.assertEqual(s.main([command, '--state-dir', str(self.root / 'state'), '--vault', str(self.vault)]), 0)
                 self.assertIn('FIXTURE_NEXT' if command == 'handoff' else 'checkpoint', out.getvalue())
 
+    def test_doctor_prints_version_first(self):
+        with patch('os.getcwd', return_value=str(self.repo)), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(s.main(['doctor', '--state-dir', str(self.root / 'state'), '--vault', str(self.vault)]), 0)
+        self.assertEqual(out.getvalue().splitlines()[0], 'skeptic ' + s.VERSION)
+
+    def test_models_does_not_print_version(self):
+        with patch('os.getcwd', return_value=str(self.repo)), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(s.main(['models', '--state-dir', str(self.root / 'state'), '--vault', str(self.vault)]), 0)
+        self.assertNotIn('skeptic ' + s.VERSION, out.getvalue())
+
     def test_optional_analytics(self):
         self.state.event('launch_started', 'codex')
         self.assertFalse((self.root / 'state/activity.jsonl').exists())
