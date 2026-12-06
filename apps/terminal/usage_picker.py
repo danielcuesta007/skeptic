@@ -6,7 +6,7 @@ import os
 import re
 from pathlib import Path
 
-NAMES = {'codex': 'Codex', 'claude': 'Claude', 'hermes': 'Hermes', 'cursor': 'Cursor',
+NAMES = {'codex': 'Codex', 'claude': 'Claude', 'hermes': 'Hermes', 'cursor': 'Grok Build',
          'antigravity': 'Antigravity', 'copilot': 'Copilot', 'ollama': 'Ollama'}
 
 

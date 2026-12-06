@@ -228,14 +228,23 @@ def choose(title, options, stream=None, output=None, on_enter=None):
         output.write('\033[0m\033[?25h\033[?1049l'); output.flush()
 
 
-PROVIDER_BIN = {'claude': 'claude', 'codex': 'codex', 'hermes': 'hermes', 'cursor': 'agent', 'antigravity': 'agy'}
+PROVIDER_BIN = {'claude': 'claude', 'codex': 'codex', 'hermes': 'hermes', 'antigravity': 'agy'}
+
+
+def provider_executable(provider_id, which=shutil.which):
+    if provider_id == 'cursor':
+        import grok_build_cli
+        return grok_build_cli.executable(which)
+    name = PROVIDER_BIN.get(provider_id, provider_id)
+    return which(name)
 
 
 def providers(which=shutil.which, fetch=None):
-    result = [{'id': p, 'label': label, 'executable': which(PROVIDER_BIN.get(p, p)), 'local': False,
-               'availability': 'CLI installed; authentication/quota/model unknown' if which(PROVIDER_BIN.get(p, p)) else 'CLI missing'}
-              for p, label in [('claude', 'Claude Code'), ('codex', 'Codex'), ('hermes', 'Hermes'),
-                               ('cursor', 'Cursor Agent'), ('antigravity', 'Antigravity')]]
+    catalog = [('claude', 'Claude Code'), ('codex', 'Codex'), ('hermes', 'Hermes'),
+               ('cursor', 'Grok Build'), ('antigravity', 'Antigravity')]
+    result = [{'id': p, 'label': label, 'executable': provider_executable(p, which), 'local': False,
+               'availability': 'CLI installed; authentication/quota/model unknown' if provider_executable(p, which) else 'CLI missing'}
+              for p, label in catalog]
     # Only fixed loopback read-only endpoints. Never honor proxy/remote URL environment variables.
     def local_fetch(url):
         opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect())
@@ -1123,7 +1132,7 @@ def ordered(rows, prefer_tty=None):
     return rows
 
 
-ENGINES = {'codex': 'Codex', 'hermes': 'Hermes', 'claude': 'Claude Code', 'cursor': 'Cursor Agent', 'antigravity': 'Antigravity'}
+ENGINES = {'codex': 'Codex', 'hermes': 'Hermes', 'claude': 'Claude Code', 'cursor': 'Grok Build', 'antigravity': 'Antigravity'}
 
 
 def session_name(row):
@@ -1483,6 +1492,8 @@ def main(argv=None):
             state.settings['analytics'] = args.action == 'on'; state.save(); return 0
         models = providers()
         if args.command in ('models', 'doctor'):
+            if args.command == 'doctor':
+                print('skeptic ' + VERSION)
             for model in models: print(clean(model['id'] + ': ' + model['availability']))
             if args.command == 'doctor':
                 print('Python: ' + sys.version.split()[0] + '; Git: ' + str(bool(shutil.which('git'))))
