@@ -354,11 +354,11 @@ def repo_root(path):
 ALL_DESTINATIONS = ('codex', 'cursor', 'antigravity', 'claude', 'hermes')
 DESTINATION = {'claude': 'codex', 'codex': 'claude', 'hermes': 'codex', 'cursor': 'codex', 'antigravity': 'codex',
                'terminal': 'codex'}
-NAMES = {'claude': 'Claude', 'codex': 'Codex', 'hermes': 'Hermes', 'cursor': 'Cursor', 'antigravity': 'Antigravity',
+NAMES = {'claude': 'Claude', 'codex': 'Codex', 'hermes': 'Hermes', 'cursor': 'Grok Build', 'antigravity': 'Antigravity',
          'terminal': 'Terminal tab'}
-AGENT_PRIORITY = {'Claude Code': 0, 'Codex': 1, 'Hermes': 2, 'Cursor Agent': 3, 'Antigravity': 4}
-AGENT_SOURCE = {'Claude Code': 'claude', 'Codex': 'codex', 'Hermes': 'hermes', 'Cursor Agent': 'cursor',
-                'Antigravity': 'antigravity'}
+AGENT_PRIORITY = {'Claude Code': 0, 'Codex': 1, 'Hermes': 2, 'Grok Build': 3, 'Cursor Agent': 3, 'Antigravity': 4}
+AGENT_SOURCE = {'Claude Code': 'claude', 'Codex': 'codex', 'Hermes': 'hermes', 'Grok Build': 'cursor',
+                'Cursor Agent': 'cursor', 'Antigravity': 'antigravity'}
 
 
 def continue_command(row, project):
