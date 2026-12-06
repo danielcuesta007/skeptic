@@ -3,8 +3,8 @@ from pathlib import Path
 spec=importlib.util.spec_from_file_location('inventory',Path(__file__).with_name('live_inventory.py'));m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class InventoryTests(unittest.TestCase):
  def test_scope_and_agents(self):
-  d=m.parse('501 1 ttys001 /bin/zsh\n501 2 ttys001 /opt/bin/codex\n501 3 ttys002 /bin/claude\n502 4 ttys003 /bin/hermes\n501 5 ?? /bin/codex\n501 6 ttys004 /bin/python\n501 7 ttys004 /bin/hermes',501)
-  self.assertEqual(d['ttys'],['ttys001','ttys002','ttys004']);self.assertEqual(d['terminals'],3);self.assertEqual([a['agent'] for a in d['agents']],['Codex','Claude Code','Hermes']);self.assertTrue(all(a['model']=='unknown' and a['activity']=='unknown' for a in d['agents']))
+  d=m.parse('501 1 ttys001 /bin/zsh\n501 2 ttys001 /opt/bin/codex\n501 3 ttys002 /bin/claude\n502 4 ttys003 /bin/hermes\n501 5 ?? /bin/codex\n501 6 ttys004 /bin/python\n501 7 ttys004 /bin/hermes\n501 8 ttys005 /bin/grok',501)
+  self.assertEqual(d['ttys'],['ttys001','ttys002','ttys004','ttys005']);self.assertEqual(d['terminals'],4);self.assertEqual([a['agent'] for a in d['agents']],['Codex','Claude Code','Hermes','Grok Build']);self.assertTrue(all(a['model']=='unknown' and a['activity']=='unknown' for a in d['agents']))
  def test_no_guess_from_arguments(self):
   self.assertEqual(m.parse('501 2 ttys001 python hermes.py',501)['agents'],[])
 
